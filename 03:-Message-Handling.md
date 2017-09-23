@@ -36,6 +36,7 @@ Riverside.Codec.JSONは、TEXTフレームのみをサポートします。BINAR
 ```elixir
 def handle_message(msg, session, state) do
    
+  # msgはMapとして扱うことが出来る
   content = msg["content"]
   
   {:ok, session, state}
