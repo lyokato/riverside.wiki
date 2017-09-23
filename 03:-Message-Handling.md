@@ -31,7 +31,15 @@ codecを指定しなかった場合、デフォルトでRiverside.Codec.JSONが�
 
 Riverside.Codec.JSONは、TEXTフレームのみをサポートします。BINARYフレームがクライアントから送信された場合は無視します。
 
-クライアントからのTEXTフレームを受け取ると、そのデータをJSONと見なし、Mapへデコードし, handle_messageへ渡します。
+クライアントからのTEXTフレームを受け取ると、そのデータをJSONとみなしてデコードし, handle_messageへ渡します。
+
+例えばクライアントから以下のようなJSONが送られた場合
+
+- JavaScript Example
+
+```javascript
+ws.send(JSON.stringify({content: "Hello, World"}));
+```
 
 ```elixir
 def handle_message(msg, session, state) do
