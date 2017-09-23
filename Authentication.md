@@ -14,16 +14,13 @@ defmodule YourApp.Handler do
 end
 ```
 
-```elixir
-
-```
-
 ## Authentication
 
 認証オプションは現在３つサポートされています。 上の例ではBasic認証を利用していました。
 
 ### Basic認証
-```
+
+```elixir
 use Riverside,
   authentication: {:basic, "example.org"},
   # other options
