@@ -98,8 +98,9 @@ wss://username:pass@example.org/ws
 このstate値は、その後、このハンドラのコールバックメソッドが呼び出されるとき、かならず引き渡されます。
 このセッションの間、保持しておきたい値のホルダとして利用するとよいでしょう。
 
-
 以下は、クエリパラメータとして、channel_idを利用し、その後もそのchannel_idを保持してまわるためのサンプルコードです。
+
+リクエストの例
 
 ```
 wss://john:phrase@example.org/ws?channel_id=test_channel
