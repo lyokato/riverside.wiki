@@ -147,13 +147,13 @@ WWW-Authenticate: Basic realm="example.org"
 
 status codeは401として返されます。
 
-認証時のデータベース照合時の接続エラーなど、
-サーバー側の問題で認証が失敗した場合は、
+認証時のデータベース照合時の接続エラーなど、サーバー側の問題で認証が失敗した場合は、
 
 ```elixir
 {:error, :server_error}
 ```
 
-を返してください。クライアントにはstatus code 500として、
-internal server errorを返します。
+を返してください。
+
+クライアントにはstatus code 500として、internal server errorを返します。
 
