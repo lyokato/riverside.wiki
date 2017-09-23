@@ -18,7 +18,27 @@ end
 
 ```
 
-## 認証
+## Authentication
+
+認証オプションは現在３つサポートされています。 上の例ではBasic認証を利用していました。
+
+### Basic認証
+```
+use Riverside,
+  authentication: {:basic, "example.org"},
+  # other options
+
+  def authenticate({:basic, username, password}, params) do
+
+    case YourApp.Authenticator.authentiate(username, password) do
+      {:ok, user_id}    -> {:ok, user_id, %{}}
+      {:error, _reason} -> {:error, :invalid_request}
+    end
+  end
+  def authenticate(_cred, _params) do
+    {:error, :invalid_request}
+  end
+```
 
 ## メッセージハンドラ
 
