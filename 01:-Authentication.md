@@ -83,7 +83,7 @@ Riversideをuseするときに指定したoptionが、
 サンプルコードです。
 
 ```elixir
-def authenticate({:basic, username, password, params) do
+def authenticate({:basic, username, password}, params) do
 
   if Map.has_key?(params, :channel_id) do
 
