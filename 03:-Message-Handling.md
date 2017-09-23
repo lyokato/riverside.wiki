@@ -51,4 +51,22 @@ def handle_message(msg, session, state) do
 end
 ```
 
-他にも
+他にも, Riverside.Codec.MessagePackがデフォルトで用意されています。
+
+```elixir
+use Riverside, codec: Riverside.Codec.MessagePack
+```
+
+### Customize Codec
+
+コーデックは簡単に自作することが可能です。
+
+例えばProtocol Bufferで独自に定義したフォーマットのためのCodecを作ってみましょう。
+
+[後で]
+
+
+## メッセージの配送
+
+```elixir
+```
