@@ -16,9 +16,17 @@ end
 
 ## Authentication
 
-認証オプションは現在３つサポートされています。 上の例ではBasic認証を利用していました。
+認証オプションは現在３つサポートされています。 
+
+- Authorizationヘッダを利用したBasic認証
+- Authorizationヘッダを利用したBearer認証
+- query stringのパラメータを使った認証
+
+上の例ではBasic認証を利用していました。
 
 ### Basic認証
+
+以下のように認証情報を渡します。
 
 ```elixir
 use Riverside,
@@ -32,10 +40,24 @@ use Riverside,
       {:error, _reason} -> {:error, :invalid_request}
     end
   end
-  def authenticate(_cred, _params) do
-    {:error, :invalid_request}
-  end
+
 ```
+
+Riversideをuseのするときに指定したoptionが、
+
+```elixir
+{:bearer, realm}
+```
+
+という形式であれば、
+
+**authentcate**メソッドの第一引数には、
+
+```elixir
+{:basic, username, password}
+```
+
+ が渡されます。
 
 ## メッセージハンドラ
 
