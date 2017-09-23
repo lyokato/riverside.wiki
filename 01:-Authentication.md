@@ -26,8 +26,6 @@ end
 
 ### Basic認証
 
-以下のように認証情報を渡します。
-
 ```elixir
 use Riverside,
   authentication: {:basic, "example.org"},
@@ -46,10 +44,20 @@ use Riverside,
 Riversideをuseするときに指定したoptionが、
 
 ```elixir
-{:bearer, realm}
+{:basic, realm}
 ```
 
 という形式であれば、
+
+Riversideは、リクエストヘッダに以下のようなベーシック認証の情報が含まれていることを期待します。
+
+```
+Authorization: Basic YWRtaW46YWFh
+```
+
+含まれていなければ、認証エラーとしてレスポンスを返します。
+
+含まれていた場合は、Handlerの**authenticate**関数が呼び出されます。
 
 **authentcate**メソッドの第一引数には、
 
@@ -61,7 +69,16 @@ Riversideをuseするときに指定したoptionが、
 
 あとはこの情報を使って、あなたのサービスのデータベースなどを利用して認証を行うだけです。
 
+#### WebBrowserでの注意
 
+WebブラウザなどのJavaScript APIでは、直接WebSocketリクエストのAuthorizationヘッダを編集することが出来ません。
+
+その場合は、以下のような形で接続先URLを指定することで、自動的にこのuser, passの値を利用して、
+Authorizationヘッダが埋め込まれます。
+
+```
+wss://user:pass@example.org/ws
+```
 
 成功したら
 
@@ -79,8 +96,7 @@ Riversideをuseするときに指定したoptionが、
 このセッションの間、保持しておきたい値のホルダとして利用するとよいでしょう。
 
 
-以下は、クエリパラメータとして、channel_idを利用し、その後もそのchannel_idを保持してまわるための
-サンプルコードです。
+以下は、クエリパラメータとして、channel_idを利用し、その後もそのchannel_idを保持してまわるためのサンプルコードです。
 
 ```elixir
 def authenticate({:basic, username, password}, params) do
@@ -100,6 +116,14 @@ def authenticate({:basic, username, password}, params) do
     {:error, :invalid_request}
 
   end
+end
+```
+
+以下のように、その後channel_idを使いまわすことが出来ます。
+
+```elixir
+def handle_message(msg, session, %{channel_id=channel_id}=state) do
+  # ...
 end
 ```
 
