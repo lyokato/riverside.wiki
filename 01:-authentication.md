@@ -73,7 +73,7 @@ Authorization: Basic YWRtaW46YWFh
 
 #### WebBrowserでの注意
 
-WebブラウザなどのJavaScript APIでは、直接WebSocketリクエストのAuthorizationヘッダを編集することが出来ません。
+WebブラウザなどのJavaScript APIでは、直接Authorizationヘッダを編集することが出来ません。
 
 その場合は、以下のような形で接続先URLを指定することで、自動的にこのuser, passの値を利用して、
 Authorizationヘッダが埋め込まれます。
