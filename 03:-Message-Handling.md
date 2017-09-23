@@ -11,7 +11,8 @@ defmodule YourApp.Handler do
   # ... 
 
   def handle_message(message, session, state) do
-    # 
+    # echo
+    deliver_me(message)
     {:ok, session, state}
   end
 end
