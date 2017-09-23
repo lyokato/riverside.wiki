@@ -57,7 +57,11 @@ Riversideをuseするときに指定したoptionが、
 {:basic, username, password}
 ```
 
- が渡されます。 あとはこの情報を使って、あなたのサービスのデータベースなどを利用して認証を行うだけです。
+ が渡されます。 二つ目の引数はquery_stringのパラメータを表すMapです。
+
+あとはこの情報を使って、あなたのサービスのデータベースなどを利用して認証を行うだけです。
+
+
 
 成功したら
 
@@ -74,7 +78,34 @@ Riversideをuseするときに指定したoptionが、
 このstate値は、その後、このハンドラのコールバックメソッドが呼び出されるとき、かならず引き渡されます。
 このセッションの間、保持しておきたい値のホルダとして利用するとよいでしょう。
 
-認証に失敗した場合は、
+
+以下は、クエリパラメータとして、channel_idを利用し、その後もそのchannel_idを保持してまわるための
+サンプルコードです。
+
+```elixir
+def authenticate({:basic, username, password, params) do
+
+  if Map.has_key?(params, :channel_id) do
+
+    channel_id = Map.fetch!(params, :channel_id)
+    
+    case YourApp.Authenticator.authenticate(channel_id, username, password) do
+      {:ok, user_id} -> {:ok, user_id, %{channel_id: channel_id}}
+　　　　　　　　　　　　　_              -> {:error, :invalid_request}
+    end
+ 
+  else
+
+    Logger.info "this request doesn't include 'channel_id' in query string."
+    {:error, :invalid_request}
+
+  end
+end
+```
+
+#### Error Handling
+
+認証に失敗したときには、
 
 ```elixir
 {:error, :invalid_request}
