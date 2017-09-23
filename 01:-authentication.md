@@ -163,3 +163,37 @@ status codeは401として返されます。
 
 クライアントにはstatus code 500として、internal server errorを返します。
 
+---
+
+## Bearer Token
+
+Authorizationヘッダを以下のようにして、 OAuthのAccessTokenや独自のJWTを使いケースがあります。
+
+```
+Authorization: Bearer <TOKEN>
+```
+
+認証オプションを指定するときに、以下のようにします。
+
+```elixir
+use Riverside, 
+  authentication: {:bearer_token, "example.org"}
+```
+
+```elixir
+def authenticate({:beaer_token, token}, params) do
+  # 渡されたトークンを検証
+end
+```
+---
+
+## Default
+
+Riversideをuseするときに、authenticationオプションを指定しない場合は
+
+```elixir
+
+```
+
+
+
