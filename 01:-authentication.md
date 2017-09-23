@@ -101,6 +101,10 @@ wss://username:pass@example.org/ws
 
 以下は、クエリパラメータとして、channel_idを利用し、その後もそのchannel_idを保持してまわるためのサンプルコードです。
 
+```
+wss://john:phrase@example.org/ws?channel_id=test_channel
+```
+
 ```elixir
 def authenticate({:basic, username, password}, params) do
 
