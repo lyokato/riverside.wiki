@@ -51,7 +51,7 @@ Riversideをuseするときに指定したoptionが、
 
 という形式であれば、
 
-Riversideは、リクエストヘッダに以下のようなベーシック認証の情報が含まれていることを期待します。
+Riversideは、リクエストヘッダに以下のようなBasic認証の情報が含まれていることを期待します。
 
 ```
 Authorization: Basic YWRtaW46YWFh
@@ -59,15 +59,15 @@ Authorization: Basic YWRtaW46YWFh
 
 含まれていなければ、認証エラーとしてレスポンスを返します。
 
-含まれていた場合は、Handlerの**authenticate**関数が呼び出されます。
-
-**authentcate**メソッドの第一引数には、
+含まれていた場合は、Handlerモジュールの**authenticate**関数が呼び出されます。
 
 ```elixir
-{:basic, username, password}
+def authenticate({:basic, username, password}, params) do
+ #...
+end
 ```
 
- が渡されます。 二つ目の引数はquery_stringのパラメータを表すMapです。
+**authentcate**メソッドの第一引数には、 Basic認証のためのusernameとpasswordが含まれます。二つ目の引数はquery_stringのパラメータを表すMapです。
 
 あとはこの情報を使って、あなたのサービスのデータベースなどを利用して認証を行うだけです。
 
