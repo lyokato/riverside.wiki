@@ -188,6 +188,8 @@ def authenticate({:beaer_token, token}, params) do
 end
 ```
 
+tokenが失効しているなどの場合は、{:error, :invalid_token}, tokenの中身のパラメータの不備などは{:error, :invalid_request}を返してください。
+
 Basic認証の頁で説明したように、 クライアントの環境によっては、Authorizationヘッダは利用できない場合もあります。
 
 ---
