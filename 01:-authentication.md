@@ -194,7 +194,7 @@ Basic認証の頁で説明したように、 クライアントの環境によ�
 
 ## Default
 
-Riversideをuseするときに、authenticationオプションを指定しない場合は、Riversideは、クレデンシャル情報を探しません。
+authenticationオプションを指定しない場合、Riversideはクレデンシャル情報を探しません。
 
 以下のように:defaultが渡されます。
 
