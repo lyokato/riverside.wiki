@@ -21,12 +21,13 @@ end
 
 Riversideをuseするときのオプションで、以下のように**codec**モジュールを指定することが出来ます。
 
-デフォルトでは, Riverside.Codec.JSONが利用されます。(なので以下の例は実は意味がありません)
 
 ```elixir
 use Riverside, 
   codec: Riverside.Codec.JSON
 ```
+
+codecを指定しなかった場合、デフォルトでRiverside.Codec.JSONが利用されます。(なので上の例は実は意味がありません)
 
 Riverside.Codec.JSONは、TEXTフレームのみをサポートします。BINARYフレームがクライアントから送信された場合は無視します。
 
