@@ -75,11 +75,10 @@ Authorization: Basic YWRtaW46YWFh
 
 WebブラウザなどのJavaScript APIでは、直接Authorizationヘッダを編集することが出来ません。
 
-その場合は、以下のような形で接続先URLを指定することで、自動的にこのuser, passの値を利用して、
-Authorizationヘッダが埋め込まれます。
+その場合は、以下のような形で接続先URLを指定することで、自動的にこのusername, passの値を利用して、Basic認証用のAuthorizationヘッダがHTTPリクエストに埋め込まれます。
 
 ```
-wss://user:pass@example.org/ws
+wss://username:pass@example.org/ws
 ```
 
 #### authenticate response 
