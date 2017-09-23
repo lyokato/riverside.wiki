@@ -80,7 +80,9 @@ Authorizationヘッダが埋め込まれます。
 wss://user:pass@example.org/ws
 ```
 
-成功したら
+#### authenticate response 
+
+認証に成功したら
 
 ```elixir
 {:ok, user_id, state}
