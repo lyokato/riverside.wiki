@@ -43,7 +43,7 @@ use Riverside,
 
 ```
 
-Riversideをuseのするときに指定したoptionが、
+Riversideをuseするときに指定したoptionが、
 
 ```elixir
 {:bearer, realm}
@@ -71,7 +71,26 @@ Riversideをuseのするときに指定したoptionが、
 
 3番目の引数には、自由な値を入れてください。
 
-このstate値は、その後、このハンドラのコールバックメソッドが呼び出されるとき、かならず引き渡されるものです。
+このstate値は、その後、このハンドラのコールバックメソッドが呼び出されるとき、かならず引き渡されます。
+このセッションの間、保持しておきたい値のホルダとして利用するとよいでしょう。
+
+認証に失敗した場合は、
+
+```elixir
+{:error, :invalid_request}
+```
+
+を返してください。
+
+クライアントへのレスポンスは、以下のヘッダが追加され
+
+```elixir
+WWW-Authenticate: Basic realm="example.org"
+```
+
+status codeは401として返されます。
+
+
 
 ## メッセージハンドラ
 
