@@ -1,68 +1,61 @@
 ## Getting Started
 
-WebSocketによるサービスを提供するためのハンドラを定義していきます。
-
-まずは、新しいモジュールを定義し、冒頭でoptionを渡しながらRiversideをuseします。
+set :authentication option in your config, beforehand.
 
 ```elixir
-defmodule YourApp.Handler do
-
-  use Riverside, 
-    authentication: {:basic, "example.org"},
-    # other options...
-
-end
+config :riverside, MyApp.Handler,
+  authentication: {:basic, "example.org"},
+  # other options...
 ```
 
 ## Authentication
 
-認証オプションは現在３つサポートされています。 
+Currently, Riverside supports 3 kind of authentication type.
 
-- Authorizationヘッダを利用したBasic認証
-- Authorizationヘッダを利用したBearer認証
-- query stringのパラメータを使った認証
-
-上の例ではBasic認証を利用していました。
+- Basic Authorization
+- Bearer Token Authorization
+- Query String
 
 ---
 
-### Basic認証
+### Basic Authorization
 
 ```elixir
-use Riverside,
+config :riverside, MyApp.Handler,
   authentication: {:basic, "example.org"},
-  # other options
+  # other options...
+```
 
-  def authenticate({:basic, username, password}, params) do
+```elixir
+def authenticate({:basic, username, password}, params, headers, peer) do
 
-    case YourApp.Authenticator.authentiate(username, password) do
-      {:ok, user_id}    -> {:ok, user_id, %{}}
-      {:error, _reason} -> {:error, :invalid_request}
-    end
+  case MyApp.Authenticator.authentiate(username, password) do
+    {:ok, user_id}    -> {:ok, user_id, %{}}
+    {:error, _reason} -> {:error, :invalid_request}
   end
+
+end
 
 ```
 
-Riversideをuseするときに指定したoptionが、
+If your **:authentication** option is like following,
 
 ```elixir
 {:basic, realm}
 ```
 
-という形式であれば、
-
-Riversideは、リクエストヘッダに以下のようなBasic認証の情報が含まれていることを期待します。
+Riverside expects that the HTTP request includes Authorization header for Basic-auth.
 
 ```
 Authorization: Basic YWRtaW46YWFh
 ```
 
-含まれていなければ、認証エラーとしてレスポンスを返します。
+If it doesn't include it, returns error response with 401 status code.
 
-含まれていた場合は、Handlerモジュールの**authenticate**関数が呼び出されます。
+It it includes, it calls Handler's **authenticate/4** callback function.
 
 ```elixir
-def authenticate({:basic, username, password}, params) do
+def authenticate({:basic, username, password}, params, headers, peer) do
  #...
 end
 ```
