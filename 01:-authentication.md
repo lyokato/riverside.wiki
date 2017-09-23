@@ -213,11 +213,12 @@ wss://example.org/ws?token=<ACCESS_TOKEN>
 def authenticate(:default, params) do
   if Map.has_key?(params, :token) do
     token = Map.fetch!(params, :token)
-    case YouApp.Authenticator.authenticate(token) do
+    case YourApp.Authenticator.authenticate(token) do
       {:ok, user_id} -> {:ok, user_id, []}
        _             -> {:error, :invalid_request}
     end
   else
+    Logger.info "'token' parameter not found in query string"
     {:error, :invalid_request}
   end
 end
