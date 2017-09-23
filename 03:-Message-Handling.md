@@ -21,7 +21,6 @@ end
 
 Riversideをuseするときのオプションで、以下のように**codec**モジュールを指定することが出来ます。
 
-
 ```elixir
 use Riverside, 
   codec: Riverside.Codec.JSON
@@ -41,12 +40,15 @@ Riverside.Codec.JSONは、TEXTフレームのみをサポートします。BINAR
 ws.send(JSON.stringify({content: "Hello, World"}));
 ```
 
+次のようにMapとして扱うことが出来ます。
+
 ```elixir
 def handle_message(msg, session, state) do
    
-  # msgはMapとして扱うことが出来る
   content = msg["content"]
   
   {:ok, session, state}
 end
 ```
+
+他にも
