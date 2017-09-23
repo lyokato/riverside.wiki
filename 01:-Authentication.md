@@ -141,16 +141,11 @@ end
 
 クライアントへのレスポンスは、以下のヘッダが追加され
 
-```elixir
+```
 WWW-Authenticate: Basic realm="example.org"
 ```
 
 status codeは401として返されます。
 
-
-
-## メッセージハンドラ
-
-## 配送
 
 
