@@ -50,7 +50,7 @@ Riverside expects that the HTTP request includes Authorization header for Basic-
 Authorization: Basic YWRtaW46YWFh
 ```
 
-If it doesn't include it, returns error response with 401 status code.
+If it doesn't include it, returns error response with **WWW-Authenticate** header.
 
 It it includes, it calls Handler's **authenticate/4** callback function.
 
