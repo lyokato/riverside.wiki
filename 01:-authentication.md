@@ -180,20 +180,57 @@ use Riverside,
   authentication: {:bearer_token, "example.org"}
 ```
 
+authenticate関数には、以下のように第一引数のクレデンシャル情報として {:bearer_token, token} が渡されますので、このtoken値を検証して認証を行ってください。
+
 ```elixir
 def authenticate({:beaer_token, token}, params) do
   # 渡されたトークンを検証
 end
 ```
+
+Basic認証の頁で説明したように、 クライアントの環境によっては、Authorizationヘッダは利用できない場合もあります。
+
 ---
 
 ## Default
 
-Riversideをuseするときに、authenticationオプションを指定しない場合は
+Riversideをuseするときに、authenticationオプションを指定しない場合は、Riversideは、クレデンシャル情報を探しません。
+
+以下のように:defaultが渡されます。
 
 ```elixir
+def authenticate(:default, params) do
+  # ..
+end
+```
+ただし、常にクエリのパラメータは渡されますので、それを使って認証することは可能です。
 
 ```
+wss://example.org/ws?token=<ACCESS_TOKEN>
+```
 
+```elixir
+def authenticate(:default, params) do
+  if Map.has_key?(params, :token) do
+    token = Map.fetch!(params, :token)
+    case YouApp.Authenticator.authenticate(token) do
+      {:ok, user_id} -> {:ok, user_id, []}
+       _             -> {:error, :invalid_request}
+    end
+  else
+    {:error, :invalid_request}
+  end
+end
+```
+
+認証をしない、誰でも利用できるサーバーを提供したい場合は、ダミーのユーザーIDを当てておくとよいでしょう。
+
+```elixir
+def authenticate(:default, params) do
+  dummy_id = Riverside.IO.Random.bigint()
+  state = %{}
+  {:ok, dymmy_id, state}
+end
+```
 
 
