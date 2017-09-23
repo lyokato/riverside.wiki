@@ -73,7 +73,7 @@ Authorization: Basic YWRtaW46YWFh
 
 #### WebBrowserでの注意
 
-WebブラウザなどのJavaScript APIでは、直接Authorizationヘッダを編集することが出来ません。
+Webブラウザ上のJavaScript APIなど、直接Authorizationヘッダを編集することが出来ない環境があります。
 
 その場合は、以下のような形で接続先URLを指定することで、自動的にこのusername, passの値を利用して、Basic認証用のAuthorizationヘッダがHTTPリクエストに埋め込まれます。
 
