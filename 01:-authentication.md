@@ -91,7 +91,7 @@ wss://username:pass@example.org/ws
 
 以下のようなタプルを返してください。
 
-現在Riversideでは、user_idは数値を扱うことを前提としています。
+現在Riversideでは、Numericなuser_idを扱うことを前提としています。
 
 3番目の引数には、自由な値を入れてください。
 
