@@ -1,6 +1,6 @@
 ## Getting Started
 
-set :authentication option in your config, beforehand.
+set **:authentication** option in your config, beforehand.
 
 ```elixir
 config :riverside, MyApp.Handler,
