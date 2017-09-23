@@ -51,10 +51,11 @@ def handle_message(msg, session, state) do
 end
 ```
 
-他にも, Riverside.Codec.MessagePackがデフォルトで用意されています。
+バイナリがお好みであれば、 Riverside.Codec.MessagePackも用意してあります。
 
 ```elixir
-use Riverside, codec: Riverside.Codec.MessagePack
+use Riverside, 
+  codec: Riverside.Codec.MessagePack
 ```
 
 ### Customize Codec
