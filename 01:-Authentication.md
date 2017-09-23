@@ -1,6 +1,6 @@
 ## Getting Started
 
-WebSocket接続のためのハンドラを定義していきます。
+WebSocketによるサービスを提供するためのハンドラを定義していきます。
 
 まずは、新しいモジュールを定義し、冒頭でoptionを渡しながらRiversideをuseします。
 
