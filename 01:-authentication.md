@@ -161,7 +161,7 @@ status codeは401として返されます。
 
 を返してください。
 
-クライアントにはstatus code 500として、internal server errorを返します。
+クライアントにはstatus code 500として、Internal Server Errorを返します。
 
 ---
 
@@ -188,7 +188,19 @@ def authenticate({:beaer_token, token}, params) do
 end
 ```
 
-tokenが失効しているなどの場合は、{:error, :invalid_token}, tokenの中身のパラメータの不備などは{:error, :invalid_request}を返してください。
+tokenが失効しているなどの場合は、
+
+```
+{:error, :invalid_token}
+```
+
+を, tokenの中身のパラメータの不備などは
+
+```
+{:error, :invalid_request}
+```
+
+を返してください。
 
 Basic認証の頁で説明したように、 クライアントの環境によっては、Authorizationヘッダは利用できない場合もあります。
 
