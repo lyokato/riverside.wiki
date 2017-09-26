@@ -90,9 +90,9 @@ You may want to use this kind of data, when user failed authentication.
 In some environments, for instance Web Browser's JavaScript WebSocket API,
 We don't customize HTTP header, so we can't put credentials into **Authorization** header.
 
-Try following style of URL.
+Try following style of URL for your client-side code.
 
-```
+```javascript
 new WebSocket('wss://username:pass@example.org/ws');
 ```
 
