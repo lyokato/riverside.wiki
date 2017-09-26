@@ -18,7 +18,7 @@ Currently, Riverside supports 3 kind of authentication.
 
 ---
 
-### Basic Authorization
+### Basic Authentication
 
 ```elixir
 config :riverside, MyApp.Handler,
@@ -44,7 +44,9 @@ If your **:authentication** option is like following,
 {:basic, realm}
 ```
 
-Riverside expects that the HTTP request includes Authorization header for Basic-auth.
+Riverside expects that the HTTP request includes Authorization header for Basic authentication.
+
+- header example
 
 ```
 Authorization: Basic YWRtaW46YWFh
@@ -60,31 +62,52 @@ def authenticate({:basic, username, password}, params, headers, peer) do
 end
 ```
 
-**authentcate**メソッドの第一引数には、 Basic認証のためのusernameとpasswordが含まれます。二つ目の引数はquery_stringのパラメータを表すMapです。
+**authenticate/4** callback function has 4 arguments.
 
-あとはこの情報を使って、あなたのサービスのデータベースと照合するなどして認証を行うだけです。
+First one depends on authentication type, this time our choice is :basic, so tuple like following is passed.
 
-#### WebBrowserでの注意
+```elixir
+{:basic, username, password}
+```
 
-Webブラウザ上のJavaScript APIなど、直接Authorizationヘッダを編集することが出来ない環境があります。
+Second argument is a Map value represents key-value pairs for query-string.
 
-その場合は、以下のような形で接続先URLを指定することで、自動的にこのusername, passの値を利用して、Basic認証用のAuthorizationヘッダがHTTPリクエストに埋め込まれます。
+Third argument is a Map value represents key-value pairs for HTTP headers.
+
+4th argument, **peer** represents PeerAddress type value.
+
+This includes following fields,
+
+- peer.address
+- peer.port
+- peer.x_forwarded_for
+
+You may want to use this kind of data, when user failed authentication.
+
+
+#### Pay Attention for Web Browser 
+
+In some environments, for instance Web Browser's JavaScript WebSocket API,
+We don't customize HTTP header, so we can't put credentials into **Authorization** header.
+
+Try following style of URL.
 
 ```
-wss://username:pass@example.org/ws
+new WebSocket('wss://username:pass@example.org/ws');
 ```
+
+Then Authorization header for **Basic authentication** will be automatically generated with this username and password
 
 #### authenticate response 
 
-認証に成功したら
+If you want to handle the authentication as **success**,
+Return tuple like following for **authentication** callback.
 
 ```elixir
 {:ok, user_id, state}
 ```
 
 以下のようなタプルを返してください。
-
-現在Riversideでは、Numericなuser_idを扱うことを前提としています。
 
 3番目の引数には、自由な値を入れてください。
 
