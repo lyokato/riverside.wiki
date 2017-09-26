@@ -10,7 +10,7 @@ config :riverside, MyApp.Handler,
 
 ## Authentication
 
-Currently, Riverside supports 3 kind of authentication type.
+Currently, Riverside supports 3 kind of authentication.
 
 - Basic Authorization
 - Bearer Token Authorization
