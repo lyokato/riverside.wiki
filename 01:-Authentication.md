@@ -85,10 +85,10 @@ This includes following fields,
 You may want to use this kind of data, when user failed authentication.
 
 
-#### Pay Attention for Web Browser 
+#### Web Browser
 
 In some environments, for instance Web Browser's JavaScript WebSocket API,
-We don't customize HTTP header, so we can't put credentials into **Authorization** header.
+We can't customize HTTP header, so we can't put credentials into **Authorization** header.
 
 Try following style of URL for your client-side code.
 
