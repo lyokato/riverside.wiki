@@ -20,10 +20,10 @@ end
 
 ## Codec
 
-Riversideをuseするときのオプションで、以下のように**codec**モジュールを指定することが出来ます。
+config設定の際に、以下のように**codec**モジュールを指定することが出来ます。
 
 ```elixir
-use Riverside, 
+config :my_app, MyApp.Handler, 
   codec: Riverside.Codec.JSON
 ```
 
@@ -55,9 +55,11 @@ end
 バイナリがお好みであれば、 Riverside.Codec.MessagePackも用意してあります。
 
 ```elixir
-use Riverside, 
+config :my_app, MyApp.Handler, 
   codec: Riverside.Codec.MessagePack
 ```
+
+BINARYフレームとして送られてきたデータをMessagePackでデコードしたのちに、handle_frameに渡します。
 
 ### Customize Codec
 
@@ -70,5 +72,15 @@ use Riverside,
 
 ## メッセージの配送
 
+エコーサーバーは以下のように書くことが出来ます。
+
 ```elixir
+def handle_message(msg, session, state) do
+   
+  deliver_me(msg)
+  
+  {:ok, session, state}
+end
 ```
+
+deliver_meを呼び出すと、送信者自身の接続に、指定されたメッセージが配送されます。
