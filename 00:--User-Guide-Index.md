@@ -84,6 +84,8 @@ config :my_app, MyApp.Handler,
 
 適当なWebSocket clientを作成して動作を確認してみるといいでしょう
 
+- main.js
+
 ```javascript
 const WebSocket = require('ws');
 const ws = new WebSocket('ws://localhost:3000/', {})
