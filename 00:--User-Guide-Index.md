@@ -83,4 +83,5 @@ config :my_app, MyApp.Handler,
   connection_timeout: 60_000
 ```
 
+これにより、MyApp.Handlerはconfigurationを読み込めるようになりました。
 今回は`connection_timeout`だけを指定しておきます。
