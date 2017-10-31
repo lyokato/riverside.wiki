@@ -85,3 +85,17 @@ config :my_app, MyApp.Handler,
 
 これにより、MyApp.Handlerはconfigurationを読み込めるようになりました。
 今回は`connection_timeout`だけを指定しておきます。
+
+適当なWebSocket clientを作成して動作を確認してみるといいでしょう
+
+```javascript
+const WebSocket = require('ws');
+const ws = new WebSocket('ws://localhost:3000/', {})
+ws.on('open', () => {
+  console.log("opened");
+  ws.send(JSON.stringify({foo: "bar"}));
+});
+ws.on('message', (data) => {
+  console.log(data);
+});
+```
