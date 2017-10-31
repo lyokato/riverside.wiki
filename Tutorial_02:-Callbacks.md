@@ -45,13 +45,17 @@ defmodule MyApp.Handler do
 
   @impl true
   def init(session, state) do
+
     do_some_setup(state)
+
     {:ok, session, state}
   end
 
   @impl true
   def terminate(_reason, _session, state) do
+
     do_some_cleanup(state)
+
     :ok
   end
 
