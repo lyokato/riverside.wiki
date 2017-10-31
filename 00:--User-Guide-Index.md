@@ -32,6 +32,7 @@ end
 defmodule MyApp.Application do
 
   use Application
+  require Logger
 
   def init do
     # do nothing
@@ -59,3 +60,27 @@ end
 ```elixir
 Riverside.Spec.children(MyApp.Handler, path: "/", port: 3000)
 ```
+
+上記のような設定でアプリケーションを起動すると、例えば以下のようなURLで、WebSocketのサービスが提供できるようになります。
+
+```
+ws://127.0.0.1:3000/
+```
+
+最後にもう一つやることがあります。 MyApp.Handlerの冒頭で以下のようにしていたことを思い出してください。
+
+```elixir
+use Riverside, otp_app: :my_app
+```
+
+これは、ElixirでWebアプリケーションを作成したことがある方にはお馴染みの,
+Ecto.Repoと同様のconfigurationの設定です。
+
+あなたのアプリケーションのconfigファイルに、以下のようなパートを追加しましょう。
+
+```elixir
+config :my_app, MyApp.Handler,
+  connection_timeout: 60_000
+```
+
+今回は`connection_timeout`だけを指定しておきます。
