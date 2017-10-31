@@ -26,7 +26,6 @@ end
 コードを見れば、内容は何となく想像できるのではないでしょうか？
 
 お決まりのアプリケーションクラスを用意します。
-RiverSide.Spec.childrenを以下のように呼び出します。　
 
 ```elixir
 
@@ -52,4 +51,11 @@ defmodule MyApp.Application do
   end
 
 end
+```
+
+以下のようにRiverside.Spec.childrenを呼び出すことで、Supervisorに渡すspecを準備しています。
+最初の引数に、用意したハンドラクラス(今回はMyApp.Handler)を指定し、そのあとはオプションとなるキーワードリストを渡します。
+
+```elixir
+Riverside.Spec.children(MyApp.Handler, path: "/", port: 3000)
 ```
