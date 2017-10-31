@@ -54,12 +54,8 @@ defmodule MyApp.Application do
 end
 ```
 
-以下のように`Riverside.Spec.children`を呼び出すことで、Supervisorに渡すspecを準備しています。
+`Riverside.Spec.children`を呼び出すことで、Supervisorに渡すspecを準備しています。
 最初の引数に、用意したハンドラクラス(今回は`MyApp.Handler`)を指定し、そのあとはオプションとなるキーワードリストを渡します。
-
-```elixir
-Riverside.Spec.children(MyApp.Handler, path: "/", port: 3000)
-```
 
 上記のような設定でアプリケーションを起動すると、例えば以下のようなURLで、WebSocketのサービスが提供できるようになります。
 
