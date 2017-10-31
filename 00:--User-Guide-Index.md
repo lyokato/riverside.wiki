@@ -1,4 +1,4 @@
-## User Guide
+## Tutorial-1: Echo Server
 
 Riversideは、ElixirでプレーンなWebSocketアプリケーションを作るためのシンプルなフレームワークです。
 
