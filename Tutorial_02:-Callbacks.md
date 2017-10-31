@@ -25,7 +25,10 @@ Riversideが用意しているコールバック関数はあと３つありま�
 - handle_info/3
 - terminate/3
 
-OTPに慣れていればauthenticate以外は想像がつくのではないでしょうか
+OTPに慣れていればauthenticate以外は想像がつくのではないでしょうか。
+
+WebSocketの接続の初期化や切断時のclean upがしたければ
+`init/2`や`terminate/3`を利用するとよいでしょう。
 
 ```elixir
 defmodule MyApp.Handler do
