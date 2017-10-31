@@ -22,4 +22,33 @@ Riversideが用意しているコールバック関数はあと３つありま�
 
 - authenticate/4
 - init/2
+- handle_info/3
 - terminate/3
+
+OTPに慣れていればauthenticate以外は想像がつくのではないでしょうか
+
+```elixir
+defmodule MyApp.Handler do
+
+  use Riverside, otp_app: :my_app
+
+  @impl true
+  def handle_message(msg, session, state) do
+
+    deliver_me(msg)
+
+    {:ok, session, state}
+  end
+
+  @impl true
+  def init(session, state) do
+    {:ok, session, state}
+  end
+
+  @impl true
+  def terminate(_reason, _session, _state) do
+    :ok
+  end
+
+end
+```
