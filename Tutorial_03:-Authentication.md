@@ -14,9 +14,9 @@ config :my_app, MyApp.Handler
   connection_timeout: 60_000
 ```
 
-ここに以下のように、認証用の設定を足します。
+ここに、以下のように認証用の設定を足します。
 
-```
+```elixir
 config :my_app, MyApp.Handler
   authentication: {:basic, "example.org"},
   connection_timeout: 60_000
