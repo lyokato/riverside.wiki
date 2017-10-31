@@ -13,5 +13,6 @@ defmodule MyApp.Handler do
   def handle_message(msg, session, state) do
     deliver_me(msg)
   end
+
 end
 ```
