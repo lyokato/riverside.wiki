@@ -5,7 +5,7 @@ Riversideは、ElixirでプレーンなWebSocketアプリケーションを作�
 最も最低限の機能を持つエコーサーバーを書いてみましょう。
 
 クライアントからのメッセージ処理を記述するハンドラクラスを用意します。
-今回は**MyApp.Handler**という名前にしてみます。
+今回は`MyApp.Handler`という名前にしてみます。
 
 ```elixir
 defmodule MyApp.Handler do
@@ -25,7 +25,7 @@ end
 
 コードを見れば、内容は何となく想像できるのではないでしょうか？
 
-お決まりのアプリケーションクラスを用意します。
+お決まりのアプリケーションクラスを用意していきましょう。
 
 ```elixir
 
@@ -54,8 +54,8 @@ defmodule MyApp.Application do
 end
 ```
 
-以下のようにRiverside.Spec.childrenを呼び出すことで、Supervisorに渡すspecを準備しています。
-最初の引数に、用意したハンドラクラス(今回はMyApp.Handler)を指定し、そのあとはオプションとなるキーワードリストを渡します。
+以下のように`Riverside.Spec.children`を呼び出すことで、Supervisorに渡すspecを準備しています。
+最初の引数に、用意したハンドラクラス(今回は`MyApp.Handler`)を指定し、そのあとはオプションとなるキーワードリストを渡します。
 
 ```elixir
 Riverside.Spec.children(MyApp.Handler, path: "/", port: 3000)
