@@ -157,10 +157,21 @@ configに何も指定しなければ`:default`になります。
 ```
 
 あなたがauthenticate実装を行わなかった場合、デフォルトのauthenticate/4実装が利用されますが、
-それは実は、以下のような実装になっています。
+それは実は以下のような実装になっています。
 
 ```elixir
 def authenticate(_cred, _queries, _headers, _peer) do
   {:ok, Riverside.IO.Random.bigint(), %{}}
 end
 ```
+
+## クライアント実装の注意
+
+Webブラウザ上でのJavaScript環境でWebSocketを利用する場合、HTTPヘッダを自由に挿入することは出来ません。
+そのため、上記のBearerTokenの方式は使えないのですが、以下のようにすることでBasic認証の方は利用することが出来ます。
+
+```javascript
+new WebSocket("wss://my_username:my_password@example.org/")
+```
+
+このようなフォーマットのURLを渡すことで、自動的にAuthorizationヘッダにBasic認証のパラメータがセットされます。
