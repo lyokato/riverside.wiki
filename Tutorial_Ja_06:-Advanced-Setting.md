@@ -11,7 +11,7 @@ config :my_app, MyApp.Handler,
 
 (上記のduration, capacityはデフォルト値なので、このままで良ければ記述する必要はありません)
 
-この場合、`:too_meny_messages`をreasonとして、terminateが呼ばれますので、
+この制限による切断される場合、`:too_meny_messages`をreasonとして、terminateが呼ばれますので、
 「こういったユーザーに対してアカウントロックをかけたい」など、何かしら対策を取りたい場合にはここを利用できます。
 
 ```elixir
