@@ -7,6 +7,8 @@
 - configでの`:authentication`の設定
 - ハンドラでの`authenticate/4`の実装
 
+### Basic認証の実装
+
 最初に、以下のようなconfigを用意したのを覚えているでしょうか？
 
 ```elixir
@@ -113,3 +115,5 @@ authenticateの要求する戻り値は以下のようになります。
 前回説明したstateは、ここで定義しての３つめの戻り値として渡しています。
 
 ここで成功を返したあと、Protocol Upgradeが実行され、その直後に`init/2`が呼ばれます。
+
+### その他の認証方式
