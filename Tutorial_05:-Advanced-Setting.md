@@ -12,7 +12,7 @@ config :my_app, MyApp.Handler,
 (上記のduration, capacityはデフォルト値なので、このままで良ければ記述する必要はありません)
 
 この場合、`:too_meny_messages`をreasonとして、terminateが呼ばれますので、
-こういったユーザーに対してアカウントロックをかけたい場合などは、ここで対策を取るとよういでしょう。
+「こういったユーザーに対してアカウントロックをかけたい」など、何かしら対策を取りたい場合にはここを利用できます。
 
 ```elixir
 def terminate(:too_many_messages, session, state) do
