@@ -30,7 +30,8 @@ realmの値はご自分のサービスに合わせて適切に変更してくだ
 ```elixir
 defmodule MyApp.Handler do
 
-  def authenticate({:basic, username, password}, params, headers, peer) do
+  def authenticate({:basic, username, password}, queries, headers, peer) do
+    # ここに認証のための実装を入れていく
   end
 
   def handle_message(msg, session, state) do
@@ -40,3 +41,11 @@ defmodule MyApp.Handler do
 
 end
 ```
+
+authenticate/4の最初の引数はクレデンシャル情報が入ります。
+
+configでbasic認証を指定している場合は、`{:basic, username, password}`というタプルが渡されます。
+
+Riversideが事前にAuthorizationヘッダを解析して、usernameとpasswordを取得します。
+
+Basic認証用のAuthorizationヘッダがリクエストに適切に設定されていなければ、そのHTTP Requestにはエラーが返されます。
