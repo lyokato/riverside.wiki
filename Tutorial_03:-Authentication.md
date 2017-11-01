@@ -122,3 +122,36 @@ authenticateの要求する戻り値は以下のようになります。
 ここで成功を返したあと、Protocol Upgradeが実行され、その直後に`init/2`が呼ばれます。
 
 ### その他の認証方式
+
+Riversideでは`:basic`の他に、`:bearer_token`、`:default`が用意されています。
+
+OAuthのアクセストークンや、独自のJWTを用いて、
+`Authorization`ヘッダで`Bearer`を使った認証をしたい場合は、以下のようにconfigureします。
+
+```elixir
+config :my_app, MyApp.Handler
+  authentication: {:bearer_token, "example.org"},
+  connection_timeout: 60_000
+```
+
+authenticate/4では、以下のような第一引数が渡されるようになります。
+
+```elixir
+  def authenticate({:bearer_token, token}, queries, headers, peer) do
+    # tokenについて認証をする
+  end
+```
+
+もし、Basic認証やBearerトークンのような認証を行いたくない場合は`:default`を使います。
+configに何も指定しなければ`:default`になります。
+
+その場合、以下のようなauthenticate定義にして、クエリパラメータやHTTPヘッダの情報を使って自由に認証を行って下さい。
+
+```elixir
+  def authenticate(:default, queries, headers, peer) do
+    token = Map.get(queries, :token)
+    case validate_token(token) do
+    # ...
+    end
+  end
+```
