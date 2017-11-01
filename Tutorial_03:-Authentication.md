@@ -145,14 +145,16 @@ authenticate/4では、以下のような第一引数が渡されるようにな
 もし、Basic認証やBearerトークンのような認証を行いたくない場合は`:default`を使います。
 configに何も指定しなければ`:default`になります。
 
-その場合、以下のようなauthenticate定義にして、クエリパラメータやHTTPヘッダの情報を使って自由に認証を行って下さい。
+その場合、以下のように、クエリパラメータやHTTPヘッダの情報を使って自由に認証を行って下さい。
 
 ```elixir
   def authenticate(:default, queries, headers, peer) do
     token = Map.get(queries, :token)
-    case validate_token(token) do
+
+    case my_app_auth_func(token) do
     # ...
     end
+
   end
 ```
 
