@@ -46,6 +46,17 @@ authenticate/4の最初の引数はクレデンシャル情報が入ります。
 
 configでbasic認証を指定している場合は、`{:basic, username, password}`というタプルが渡されます。
 
-Riversideが事前にAuthorizationヘッダを解析して、usernameとpasswordを取得します。
+Riversideが事前にAuthorizationヘッダを解析して、usernameとpasswordを取得して、このようなタプルとして渡してくれます。
 
 Basic認証用のAuthorizationヘッダがリクエストに適切に設定されていなければ、そのHTTP Requestにはエラーが返されます。
+
+最後の引数のpeerは、Riverside.PeerAddress.tの構造体で、以下のような情報が取得できます。
+これらも事前にリクエストのHTTPヘッダから取得したものです。
+
+- peer.addr
+- peer.port
+- peer.x_forwarded_for
+
+第二引数には、クエリ文字列のパラメータがMap型で渡されます。
+
+第三引数には、ヘッダ情報がMap型で渡されます。
