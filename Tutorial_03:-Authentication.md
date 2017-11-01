@@ -60,3 +60,44 @@ Basic認証用のAuthorizationヘッダがリクエストに適切に設定さ�
 第二引数には、クエリ文字列のパラメータがMap型で渡されます。
 
 第三引数には、ヘッダ情報がMap型で渡されます。
+
+では実際に、認証機能を実装してみましょう。
+
+本来ならユーザー情報のデータベースをRDBMSなどに持つべきですが、
+今回はモジュール属性として、簡単なMapをその場に定義してしまい、
+"foo"と"bar"の二人のユーザーについての情報を記述します。
+
+```elixir
+defmodule MyApp.Handler do
+
+  @user_table %{
+    "foo" => %{user_id: 100, password: "foo_pass"},
+    "bar" => %{user_id: 200, password: "bar_pass"}
+  }
+
+  def authenticate({:basic, username, password}, queries, headers, peer) do
+    
+    case Map.get(@user_table, username) do
+
+      nil -> 
+        # user not found
+        {:error, :invalid_request}
+
+      rec ->
+        if rec.password == password do
+          {:ok, rec.user_id, %{}}
+        else
+          # password mismatch
+          {:error, :invalid_request}
+        end
+    end
+
+  end
+
+  def handle_message(msg, session, state) do
+    deliver_me(msg)
+    {:ok, session, state}
+  end
+
+end
+```
