@@ -6,7 +6,7 @@ config :my_app, MyApp.Handler,
   connection_timeout: 120_000,
 ```
 
-以下のようにすると、2秒の間に、50個以上のTEXTフレーム or BINARYフレームを送信した
+このようにすると、2秒の間に、50個以上のTEXTフレーム or BINARYフレームを送信した
 コネクションは強制的に切断されるようになっています。
 
 (上記のduration, capacityはデフォルト値なので、このままで良ければ記述する必要はありません)
