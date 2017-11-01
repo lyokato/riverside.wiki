@@ -155,3 +155,12 @@ configに何も指定しなければ`:default`になります。
     end
   end
 ```
+
+あなたがauthenticate実装を行わなかった場合、デフォルトのauthenticate/4実装が利用されますが、
+それは実は、以下のような実装になっています。
+
+```elixir
+def authenticate(_cred, _queries, _headers, _peer) do
+  {:ok, Riverside.IO.Random.bigint(), %{}}
+end
+```
