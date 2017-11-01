@@ -64,7 +64,7 @@ Basic認証用のAuthorizationヘッダがリクエストに適切に設定さ�
 では実際に、認証機能を実装してみましょう。
 
 本来ならユーザー情報のデータベースをRDBMSなどに持つべきですが、
-今回はモジュール属性として、簡単なMapをその場に定義してしまい、
+今回はモジュール属性として簡単なMapをその場に定義してしまい、
 "foo"と"bar"の二人のユーザーについての情報を記述します。
 
 ```elixir
@@ -101,3 +101,15 @@ defmodule MyApp.Handler do
 
 end
 ```
+
+authenticateの要求する戻り値は以下のようになります。
+
+```
+{:ok, user_id, state} | {:error, :invalid_request | :invalid_token | :server_error }
+```
+
+エラーは、400を返したい場合, 401を返したい場合、500を返したい場合でatomを変えます。
+
+前回説明したstateは、ここで定義しての３つめの戻り値として渡しています。
+
+ここで成功を返したあと、Protocol Upgradeが実行され、その直後に`init/2`が呼ばれます。
