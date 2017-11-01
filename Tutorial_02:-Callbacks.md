@@ -1,4 +1,4 @@
-前回のEcho Serverのチュートリアルで作成したハンドラクラスをもう一度みてみましょう。
+前回のEcho Serverのチュートリアルで作成した`ハンドラモジュール`をもう一度みてみましょう。
 
 ```elixir
 defmodule MyApp.Handler do
