@@ -44,6 +44,8 @@ defmodule MyApp.Handler do
 end
 ```
 
+#### authenticate/4の引数
+
 authenticate/4の最初の引数はクレデンシャル情報が入ります。
 
 configでbasic認証を指定している場合は、`{:basic, username, password}`というタプルが渡されます。
@@ -62,6 +64,9 @@ Basic認証用のAuthorizationヘッダがリクエストに適切に設定さ�
 第二引数には、クエリ文字列のパラメータがMap型で渡されます。
 
 第三引数には、ヘッダ情報がMap型で渡されます。
+
+
+#### ユーザー情報のチェック
 
 では実際に、認証機能を実装してみましょう。
 
