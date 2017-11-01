@@ -18,7 +18,7 @@ end
 
 `handle_message/3`だけを実装しています。
 
-Riversideが用意しているコールバック関数はあと３つあります。
+Riversideが用意しているコールバック関数は他にも以下のようなものがあります。
 
 - authenticate/4
 - init/2
