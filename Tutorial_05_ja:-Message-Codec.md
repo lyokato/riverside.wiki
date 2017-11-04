@@ -60,9 +60,9 @@ JSONとしてパース処理を行い、成功した場合のみ`handle_message`
 
 ソースを見てみるのが一番はやいでしょう。
 
-コーデックは以下のbehaviourを実装する必要があります。
+コーデックは以下の`Riverside.Codec`というbehaviourを実装する必要があります。
 
-```
+```elixir
 defmodule Riverside.Codec do
 
   @type frame_type :: :text | :binary
