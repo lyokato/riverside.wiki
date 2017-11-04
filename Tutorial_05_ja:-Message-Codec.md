@@ -57,3 +57,70 @@ JSONとしてパース処理を行い、成功した場合のみ`handle_message`
 変換を行いたくない場合は、`Riverside.Codec.RawText`, `Riverside.Codec.RawBinary`の利用を検討してください。
 
 自分でカスタムコーデックを作るのも簡単です。
+
+ソースを見てみるのが一番はやいでしょう。
+
+コーデックは以下のbehaviourを実装する必要があります。
+
+```
+defmodule Riverside.Codec do
+
+  @type frame_type :: :text | :binary
+
+  @callback frame_type :: frame_type
+
+  @callback decode(binary) :: {:ok, any}
+    | {:error, :invalid_message}
+
+  @callback encode(any) :: {:ok, binary}
+    | {:error, :invalid_message}
+
+end
+```
+
+実のところ、Riverside.Codec.JSONの中身はこれだけです。
+
+```elixir
+defmodule Riverside.Codec.JSON do
+
+  @behaviour Riverside.Codec
+
+  require Logger
+
+  @impl true
+  def frame_type do
+    :text
+  end
+
+  @impl true
+  def encode(msg) do
+    case Poison.encode(msg) do
+
+      {:ok, value} ->
+        {:ok, value}
+
+      {:error, exception} ->
+        Logger.debug "<Riverside.Codec.JSON> failed to encode: #{inspect exception}"
+        {:error, :invalid_message}
+
+    end
+  end
+
+  @impl true
+  def decode(data) do
+      case Poison.decode(data) do
+
+        {:ok, value} ->
+          {:ok, value}
+
+        {:error, exception} ->
+          Logger.debug "<Riverside.Codec.JSON> failed to decode: #{inspect exception}"
+          {:error, :invalid_message}
+
+      end
+  end
+
+end
+```
+
+ProtocolBufferを使いたい場合なども簡単にカスタムコーデックを作れます。
