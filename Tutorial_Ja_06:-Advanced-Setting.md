@@ -20,3 +20,62 @@ def terminate(:too_many_messages, session, state) do
   :ok
 end
 ```
+
+---
+
+### Custom Router
+
+一般的なPlug.Routerの実装を準備します。
+
+```elixir
+defmodule MyApp.Router do
+
+  use Plug.Router
+
+  plug :match
+  plug :dispatch
+
+  get "/hello" do
+    conn
+    |> put_resp_content_type("text/plain")
+    |> send_resp(200, "World")
+  end
+
+  match _ do
+    send_resp(conn, 404, "not found")
+  end
+end
+```
+
+Applicationモジュールで、Riverside用のspecを作る際に、
+Routerを指定することが出来ます。
+
+```elixir
+  children = Riverside.Spec.children(MyApp.Handler,
+                                      port: 3000,
+                                      path: "/ws",
+                                      router: MyApp.Router)
+  Supervisor.start_link(children, opts)
+```
+
+以下はWebSocketのエンドポイントとして振る舞い
+```
+ws://example.org:3000/ws
+```
+
+以下はRouter定義が利用されます。
+```
+http://example.org:3000/hello
+```
+
+デフォルトでは`Riverside.Router`が使われます。
+このRouterでは、常に200 OKだけを返す`/health`だけが定義されていて、
+ロードバランサーからのヘルスチェック用のエンドポイントとして利用することが出来ます。
+
+```
+http://example.org:3000/health
+```
+
+---
+
+### TCP REUSE PORT Option
