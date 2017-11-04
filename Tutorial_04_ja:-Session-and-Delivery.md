@@ -20,8 +20,11 @@ defmodule MyApp.Handler do
 end
 ```
 
-とりあえず以下のデータがあることを覚えていてください
+一番重要なのは次の２つです。
 
 - user_id
 - session_id
-- peer
+
+`user_id`は`authenticate/4`が返した値です。
+
+`authenticate/4`が成功を返すと、Riversideはランダムなsession_idを発行し、その接続に紐付けます。
