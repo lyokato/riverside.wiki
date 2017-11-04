@@ -33,4 +33,5 @@ end
 
 が返ってくるサーバーです。
 
-つまりJSON
+つまりhandle_message内にはJSONから変換されたMapが渡され、
+deliverしたMapがJSONに変換されてから配送されていることがわかります。
