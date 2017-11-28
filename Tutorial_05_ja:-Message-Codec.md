@@ -21,7 +21,7 @@ defmodule MyApp.Handler do
 end
 ```
 
-このような実装をしたうえで起動すると、
+このような実装をしたうえで起動します。
 
 ```javascript
 {"content": "hello"}
