@@ -21,6 +21,8 @@ defmodule MyApp.Handler do
 end
 ```
 
+このような実装をしたうえで起動すると、
+
 ```javascript
 {"content": "hello"}
 ```
@@ -31,7 +33,7 @@ end
 {"content": "hello, world!"}
 ```
 
-が返ってくるサーバーです。
+が返ってくるサーバーアプリケーションとなります。
 
 つまりhandle_message内にはJSONから変換されたMapが渡され、
 deliverしたMapがJSONに変換されてから配送されていることがわかります。
