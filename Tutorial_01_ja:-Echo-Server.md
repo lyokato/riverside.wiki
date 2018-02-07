@@ -72,7 +72,7 @@ use Riverside, otp_app: :my_app
 これは、ElixirでWebアプリケーションを作成したことがある方にはお馴染みの,
 Ecto.Repoと同様のconfigurationの設定です。
 
-あなたのアプリケーションのconfigファイルに、以下のようなパートを追加しましょう。
+あなたのアプリケーションのconfigファイルに、以下のような設定を追加しましょう。
 
 ```elixir
 config :my_app, MyApp.Handler,
