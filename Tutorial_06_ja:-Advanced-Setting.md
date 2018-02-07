@@ -54,7 +54,7 @@ Routerを指定することが出来ます。
   children = [
     {Riverside, [MyApp.Handler,[port: 3000,
                                 path: "/ws",
-                                router: MyApp.Router]}
+                                router: MyApp.Router]]}
   Supervisor.start_link(children, opts)
 ```
 
