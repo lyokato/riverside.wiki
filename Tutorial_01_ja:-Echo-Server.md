@@ -42,12 +42,12 @@ defmodule MyApp.Application do
 
     Logger.info "start application"
 
-    import Supervisor.Spec, warn: false
-
     opts = [strategy: :one_for_one,
             name:     MyApp.Supervisor]
 
-    Riverside.Spec.children(MyApp.Handler, path: "/", port: 3000)
+    [
+      {Riverside, [MyApp.Handler, [path: "/", port: 3000]]}
+    ]
     |> Supervisor.start_link(opts)
   end
 
