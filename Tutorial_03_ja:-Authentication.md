@@ -142,7 +142,7 @@ authenticate/4では、以下のような第一引数が渡されるようにな
 
 ```elixir
   def authenticate({:bearer_token, token}, queries, headers, peer) do
-    # tokenについて認証をする
+    # tokenについて検証をする
   end
 ```
 
