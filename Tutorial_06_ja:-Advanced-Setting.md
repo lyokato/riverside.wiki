@@ -51,10 +51,10 @@ Applicationモジュールで、Riverside用のspecを作る際に、
 Routerを指定することが出来ます。
 
 ```elixir
-  children = Riverside.Spec.children(MyApp.Handler,
-                                      port: 3000,
-                                      path: "/ws",
-                                      router: MyApp.Router)
+  children = [
+    {Riverside, [MyApp.Handler,[port: 3000,
+                                path: "/ws",
+                                router: MyApp.Router]}
   Supervisor.start_link(children, opts)
 ```
 
