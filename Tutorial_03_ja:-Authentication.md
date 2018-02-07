@@ -32,6 +32,8 @@ realmの値はご自分のサービスに合わせて適切に変更してくだ
 ```elixir
 defmodule MyApp.Handler do
 
+  use Riverside, otp_app: :my_app
+
   def authenticate({:basic, username, password}, queries, headers, peer) do
     # ここに認証のための実装を入れていく
   end
