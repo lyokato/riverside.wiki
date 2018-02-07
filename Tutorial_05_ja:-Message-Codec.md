@@ -24,19 +24,18 @@ end
 このような実装をしたうえでサーバーを起動します。
 
 
-次に、以下のようなメッセージを投げるWebSocket Clientを用意します。
+次に、以下のようなTEXTフレームを投げるWebSocket Clientを用意します。
 
 ```javascript
 {"content": "hello"}
 ```
 
-というJSONをTEXTフレームとして送信すると
+サーバーからは以下のようなTEXTフレームが送信されます。
 
 ```javascript
 {"content": "hello, world!"}
 ```
 
-が返ってくるサーバーアプリケーションとなります。
 
 つまりhandle_message内にはJSONから変換されたMapが渡され、
 deliverしたMapがJSONに変換されてから配送されていることがわかります。
