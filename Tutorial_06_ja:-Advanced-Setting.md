@@ -9,10 +9,10 @@ config :my_app, MyApp.Handler,
 このようにすると、2秒の間に、50個以上のTEXTフレーム or BINARYフレームを送信した
 コネクションは強制的に切断されるようになっています。
 
-(上記のduration, capacityはデフォルト値なので、このままで良ければ記述する必要はありません)
+(上記のdurationとcapacityの値はデフォルト値なので、このままで良ければわざわざ設定を記述する必要はありません)
 
-この制限による切断される場合、`:too_meny_messages`をreasonとして、terminateが呼ばれますので、
-「こういったユーザーに対してアカウントロックをかけたい」など、何かしら対策を取りたい場合にはここを利用できます。
+この制限によって切断される場合、`:too_meny_messages`をreasonとして、terminateが呼ばれますので、
+「大量送信してくるユーザーに対してアカウントロックをかけたい」など、何かしら対策を取りたい場合にはここを利用できます。
 
 ```elixir
 def terminate(:too_many_messages, session, state) do
