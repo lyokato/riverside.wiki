@@ -94,6 +94,7 @@ defmodule MyApp.Handler do
         {:error, :invalid_request}
 
       rec ->
+        # found user, then, check password.
         if rec.password == password do
           {:ok, rec.user_id, %{}}
         else
