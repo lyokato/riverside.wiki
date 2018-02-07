@@ -54,7 +54,7 @@ defmodule MyApp.Application do
 end
 ```
 
-`Riverside.Spec.children`を呼び出すことで、Supervisorに渡すspecを準備しています。
+supervisorの子として、`{Riverside, [...]}`を渡しています。
 最初の引数に、用意したハンドラクラス(今回は`MyApp.Handler`)を指定し、そのあとはオプションとなるキーワードリストを渡します。
 
 上記のような設定でアプリケーションを起動すると、例えば以下のようなURLで、WebSocketのサービスが提供できるようになります。
