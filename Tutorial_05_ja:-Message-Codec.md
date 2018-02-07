@@ -21,7 +21,10 @@ defmodule MyApp.Handler do
 end
 ```
 
-このような実装をしたうえで起動します。
+このような実装をしたうえでサーバーを起動します。
+
+
+次に、以下のようなメッセージを投げるWebSocket Clientを用意します。
 
 ```javascript
 {"content": "hello"}
