@@ -177,7 +177,7 @@ Webブラウザ上でのJavaScript環境でWebSocketを利用する場合、HTTP
 そのため、上記のBearerTokenの方式は使えないのですが、以下のようにすることでBasic認証の方は利用することが出来ます。
 
 ```javascript
-new WebSocket("wss://my_username:my_password@example.org/")
+new WebSocket("wss://my_username@my_password:example.org/")
 ```
 
 このようなフォーマットのURLを渡すことで、自動的にAuthorizationヘッダにBasic認証のパラメータがセットされます。
