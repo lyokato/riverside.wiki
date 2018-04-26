@@ -1,5 +1,9 @@
 # Plain WebSocket Server Framework for Elixir
 
+## Installation
+
+later
+
 ## Getting Started
 
 ### Handler
