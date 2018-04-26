@@ -2,12 +2,13 @@
 
 ## Handler
 
-At first, you need to prepare `Handler` module with `use Riverside` line.
+At first, you need to prepare your own `Handler` module with `use Riverside` line.
 
 in `handle_message/3`, process messages sent by client.
 This doesn't depend on some protocol like Socket.io.
 So do client-side, you don't need to prepared some library like 'socket.io.js' or 'phoenix.js'
-```
+
+```elixir
 defmodule MySocketHandler do
   
   # set 'otp_app' param like Ecto.Repo
@@ -25,4 +26,38 @@ defmodule MySocketHandler do
   end
 
 end
+```
+
+And in `Application` module, set child spec for your supervisor.
+
+```elixir
+defmodule MyApp do
+
+  use Application
+
+  def start(_type, _args) do
+    [
+      # ...
+       {Riverside, [handler: MySocketHandler]}
+    ]
+    |> Supervisor.start_link([strategy: :one_for_one, name: MyApp.Spervisor])
+  end
+
+end
+```
+
+And set up configuration.
+
+```elixir
+config :my_app, MySocketHandler,
+  max_connections: 10000, # don't accept connections if server already has this number of connections
+  max_connection_age: :infinity, # force to disconnect a connection if the duration passed. if :infinity is set, do nothing.
+  port: 3000,
+  path: "/my_ws",
+  idle_timeout: 120_000, # disconnect if no event comes on a connection during this duration
+  reuse_port: false, # TCP SO_REUSEPORT flag
+  transmission_limit: [ 
+    capacity: 50,  # if 50 frames are sent on a connection
+    duration: 2000 # in 2 seconds, disconnect it.
+  ]
 ```
