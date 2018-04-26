@@ -1,4 +1,4 @@
-# Plain WebSocket Server Framework
+# Plain WebSocket Server Framework for Elixir
 
 ## Getting Started
 
