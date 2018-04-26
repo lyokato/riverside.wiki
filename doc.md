@@ -65,3 +65,12 @@ config :my_app, MySocketHandler,
     duration: 2000 # in 2 seconds, disconnect it.
   ]
 ```
+
+### Run
+
+Launch your application, then the WebSocket service is provided with an endpoint like following
+
+```
+ws://localhost:3000/my_ws
+```
+
