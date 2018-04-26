@@ -1,6 +1,8 @@
 # Plain WebSocket Server Framework
 
-## Handler
+## Getting Started
+
+### Handler
 
 At first, you need to prepare your own `Handler` module with `use Riverside` line.
 
@@ -28,6 +30,8 @@ defmodule MySocketHandler do
 end
 ```
 
+### Application child_spec
+
 And in `Application` module, set child spec for your supervisor.
 
 ```elixir
@@ -46,7 +50,7 @@ defmodule MyApp do
 end
 ```
 
-And set up configuration.
+### Configuration
 
 ```elixir
 config :my_app, MySocketHandler,
