@@ -153,7 +153,7 @@ For instance, there are functions named `init`, `terminate`, and `handle_info`.
 
 |keyword|default value|description|
 |:--|:--|:--|
-|handler|--|Required. Defined your own handler module.|
+|handler|--|Required. Set your own handler module.|
 |router|Riverside.Router|Plug.Router implementation module which provides endpoints other than **ws(s)://**|
 
 #### config file
