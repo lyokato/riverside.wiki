@@ -96,4 +96,20 @@ Launch your application, then the WebSocket service is provided with an endpoint
 ws://localhost:3000/my_ws
 ```
 
-And at the same time,
+And at the same time, we can also access to
+
+```
+http://localhost:3000/health
+```
+
+If you send GET http request to this URL, it returns response with status code 200, and text content "OK".
+This is just for health check.
+
+This feature is defined in a Plug Router named `Riverside.Router`, and this is configured as default `router` param for child spec. So, you can defined your own Plug Router if you set like the following.
+
+```elixir
+{Riverside, [
+  handler: MySocketHandler,
+  router: MyRouter
+]}
+```
