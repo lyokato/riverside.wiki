@@ -62,7 +62,10 @@ defmodule MyApp do
       # ...
        {Riverside, [handler: MySocketHandler]}
     ]
-    |> Supervisor.start_link([strategy: :one_for_one, name: MyApp.Spervisor])
+    |> Supervisor.start_link([
+      strategy: :one_for_one, 
+      name:     MyApp.Spervisor
+    ])
   end
 
 end
@@ -122,7 +125,10 @@ defmodule MyApp do
          router: MyRouter, # Set your Plug Router here
         ]}
     ]
-    |> Supervisor.start_link([strategy: :one_for_one, name: MyApp.Spervisor])
+    |> Supervisor.start_link([
+      strategy: :one_for_one, 
+      name:     MyApp.Spervisor
+    ])
   end
 
 end
