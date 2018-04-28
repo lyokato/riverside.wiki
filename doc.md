@@ -175,13 +175,13 @@ config :my_app, MySocketHandler,
 
 |key|default value|description|
 |:--|:--|:--|
+|port|3000||
+|path|/||
 |max_connections|65536|同時接続数の最大値を設定します。この最大値を超えて接続リクエストが来た場合は強制的に切断します。また同時にwarningログを出すので、ログまわりのツールで検知できるようにしておくと良いでしょう。そもそも最大値を超えないようにサーバー台数合わせて調整しておくと良いでしょう。またOSのファイルディスクリプタの制限値にも気をつけておきましょう。|
 |max_connection_age|:infinity|コネクションの接続可能時間の最大値をミリ秒で指定します。これを超えると:over_ageとともにterminate関数が呼ばれます。|
 |codec|Riverside.Codec.JSON|text/binaryフレームのコーデック|
 |show_debug_logs|false|デバッグログを表示します|
 |transmission_limit|duration:2000, capacity:50|一つの接続からの単位時間(duration,ミリ秒)あたりのフレーム送信数(capacity)を制限します。これを超えると:too_many_messagesとともにterminateコールバックが呼ばれます。|
-|port|3000||
-|path|/||
 |idle_timeout|60000|この時間何も通信が発生しなければ切断されます。クライアント側で適切にPING/PONG実装をしておくと良いでしょう。PINGが来た場合は自動的にPONGを返します。またロードバランサーを利用する場合には、ロードバランサー側のidle_timeout設定値にも気をつけて下さい。|
 |reuse_port|false|SO_REUSEPORTのフラグ|
 
