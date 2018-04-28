@@ -36,7 +36,7 @@ end
 
 ### Application child_spec
 
-And in `Application` module, set child spec for your supervisor.
+And in your `Application` module, set child spec for your supervisor.
 
 ```elixir
 defmodule MyApp do
