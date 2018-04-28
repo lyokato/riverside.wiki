@@ -89,7 +89,7 @@ But you will know most of them when you see them.
 
 ### Run
 
-Launch your application, then the WebSocket service is provided with an endpoint like following
+Launch your application, then the WebSocket service is provided with an endpoint like the following.
 
 ```
 ws://localhost:3000/my_ws
