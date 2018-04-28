@@ -84,6 +84,9 @@ config :my_app, MySocketHandler,
   ]
 ```
 
+I’ll show you detailed description below.
+But you will know most of them when you see them.
+
 ### Run
 
 Launch your application, then the WebSocket service is provided with an endpoint like following
