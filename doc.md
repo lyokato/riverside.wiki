@@ -107,9 +107,23 @@ This is just for health check.
 
 This feature is defined in a Plug Router named `Riverside.Router`, and this is configured as default `router` param for child spec. So, you can defined your own Plug Router if you set like the following.
 
+* Application Module
+
 ```elixir
-{Riverside, [
-  handler: MySocketHandler,
-  router: MyRouter
-]}
+defmodule MyApp do
+
+  use Application
+
+  def start(_type, _args) do
+    [
+      # ...
+       {Riverside, [
+         handler: MySocketHandler,
+         router: MyRouter, # Set your Plug Router here
+        ]}
+    ]
+    |> Supervisor.start_link([strategy: :one_for_one, name: MyApp.Spervisor])
+  end
+
+end
 ```
