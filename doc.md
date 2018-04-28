@@ -127,3 +127,9 @@ defmodule MyApp do
 
 end
 ```
+
+## Handler's Callbacks
+
+You can also define callback functions other than `handle_message/3`.
+
+For instance, there are functions named `init`, `terminate`, and `handle_info`.
