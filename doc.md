@@ -183,5 +183,5 @@ config :my_app, MySocketHandler,
 |show_debug_logs|false|If this flag is true. detailed debug logs will be shown.|
 |transmission_limit|duration:2000, capacity:50|一つの接続からの単位時間(duration,ミリ秒)あたりのフレーム送信数(capacity)を制限します。これを超えると:too_many_messagesとともにterminateコールバックが呼ばれます。|
 |idle_timeout|60000|この時間何も通信が発生しなければ切断されます。クライアント側で適切にPING/PONG実装をしておくと良いでしょう。PINGが来た場合は自動的にPONGを返します。またロードバランサーを利用する場合には、ロードバランサー側のidle_timeout設定値にも気をつけて下さい。|
-|reuse_port|false|TCP SO_REUSEPORT flag|
+|reuse_port|false|TCP **SO_REUSEPORT** flag|
 
