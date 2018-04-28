@@ -107,7 +107,7 @@ This is just for health check.
 
 This feature is defined in a Plug Router named `Riverside.Router`, and this is configured as default `router` param for child spec. So, you can defined your own Plug Router if you set like the following.
 
-* Application Module
+**In your Application module**
 
 ```elixir
 defmodule MyApp do
