@@ -12,7 +12,7 @@ At first, you need to prepare your own `Handler` module with `use Riverside` lin
 
 in `handle_message/3`, process messages sent by client.
 This doesn't depend on some protocol like Socket.io.
-So do client-side, you don't need to prepared some libraries like `socket.io.js` or `phoenix.js`
+So do client-side, you don't need to prepared some libraries like **socket.io.js** or **phoenix.js**
 
 ```elixir
 defmodule MySocketHandler do
