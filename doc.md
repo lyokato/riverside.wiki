@@ -96,3 +96,4 @@ Launch your application, then the WebSocket service is provided with an endpoint
 ws://localhost:3000/my_ws
 ```
 
+And at the same time,
