@@ -242,6 +242,7 @@ And it has **Map** members
 # When client access with a URL such like ws://localhost:3000/my_ws?token=FOOBAR,
 # And you want to authenticate the `token` parameter ("FOOBAR", this time)
 
+@impl Riverside.Behaviour
 def authenticate(req) do
   # You can pick the parameter like as below
   token = req.queries["token"]
@@ -250,9 +251,9 @@ end
 ```
 
 ```elixir
-
 # Or else you want to authenticate with `Authorization` HTTP header.
 
+@impl Riverside.Behaviour
 def authenticate(req) do
   # You can pick the header value like as below
   auth_header = req.headers["authorization"]
@@ -269,6 +270,7 @@ The fact is that, you don't need to parse **Authorization** header by yourself, 
 # Pick up `username` and `password` from `Basic` Authorization header.
 # If it doesn't exist, `username` and `password` become empty strings.
 
+@impl Riverside.Behaviour
 def authenticate(req) do
   {username, password} = req.basic
   # ...
@@ -280,6 +282,7 @@ end
 # Pick up token value from `Bearer` Authorization header
 # If it doesn't exist, `token` become empty string.
 
+@impl Riverside.Behaviour
 def authenticate(req) do
   token = req.bearer_token
   # ...
@@ -293,6 +296,7 @@ You can build Riverside.AuthError struct with `auth_error_with_code/1`.
 Pass proper HTTP status code.
 
 ```elixir
+@impl Riverside.Behaviour
 def authenticate(req) do
 
   token = req.bearer_token
@@ -342,6 +346,7 @@ error = auth_erro_with_code(400)
 ### Successful authentication
 
 ```elixir
+@impl Riverside.Behaviour
 def authenticate(req) do
 
   token = req.bearer_token
@@ -359,7 +364,52 @@ def authenticate(req) do
 end
 ```
 
+If authentication results in success, return `{:ok, user_id, session_id, state}`.
+You can put any data into `state`, same as you do in `init` in GenServer.
+`session_id` should be random string. You also can return `{:ok, user_id, state}`, and
+Then `session_id` will be generated automatically.
+
+And `init/3` will be called after successful auth response.
+
+### session
+
+Now I can describe about the `session` parameter included for each callback functions.
+
+This is a `Riverside.Session.t` struct, and it includes some parameters like `user_id` and `session_id`.
+
+When you omit to define `authenticate/1`, both `user_id` and `session_id` will be set random value.
+
+```elixir
+@impl Riverside.Behaviour
+def handle_message(msg, session, state) do
+  # session.user_id
+  # session.session_id
+end
+```
+
 ## Message and Delivery
+
+### Message Format
+
+```elixir
+{
+  "to": 1111,
+  "body": "Hello"
+}
+```
+
+```elixir
+@impl Riverside.Behaviour
+def handle_message(msg, session, state) do
+
+  dest_user_id = msg["to"]
+  body         = msg["body"]
+
+  deliver_user(dest_user_id, content)
+
+  {:ok, session, state}
+end
+```
 
 ## Configurations
 
