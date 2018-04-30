@@ -171,7 +171,7 @@ defmodule MySocketHandler do
   @impl Riverside.Behaviour
   def handle_info(into, session, state) do
     # handle message sent to this process
-    {:ok, session}
+    {:ok, session, state}
   end
 
   @impl Riverside.Behaviour
@@ -183,6 +183,110 @@ defmodule MySocketHandler do
 end
 ```
 ## Authentication and Session
+
+Here, I'll describe `authenticate/1` callback function.
+
+```elixir
+defmodule MySocketHandler do
+  
+  use Riverside, otp_app: :my_app
+
+  @impl Riverside.Behaviour
+  def authenticate(req) do
+    {username, password} = req.basic
+    case MyAuthenticator.authenticate(username, password) do
+
+      {:ok, user_id} -> 
+        state = %{}
+        {:ok, user_id, state}
+
+      {:error, :invalid_password} -> 
+        error = auth_error_with_code(401)
+        {:error, error}
+    end
+  end
+
+  @impl Riverside.Behaviour
+  def init(session, state) do
+    {:ok, session, state}
+  end
+
+  @impl Riverside.Behaviour
+  def handle_message(msg, session, state) do
+
+    # クライアントから送信されたメッセージをここで処理
+    deliver_me(msg)
+    {:ok, session, state}
+
+  end
+
+  @impl Riverside.Behaviour
+  def handle_info(into, session, state) do
+    {:ok, session, state}
+  end
+
+  @impl Riverside.Behaviour
+  def terminate(reason, session, state) do
+    :ok
+  end
+
+end
+```
+
+The argument of `authenticate/1` is a struct of `Riverside.AuthRequest.t`.
+And it has **Map** members
+
+- queries: Map includes HTTP request's query params
+- headers: Map includes HTTP headers
+
+```elixir
+
+# When client access with a URL such like ws://localhost:3000/my_ws?token=FOOBAR,
+# And you want to authenticate the `token` parameter ("FOOBAR", this time)
+
+def authenticate(req) do
+  # You can pick the parameter like as below
+  token = req.queries["token"]
+  # ...
+end
+```
+
+```elixir
+
+# Or else you want to authenticate with `Authorization` HTTP header.
+
+def authenticate(req) do
+  # You can pick the header value like as below
+  auth_header = req.headers["authorization"]
+  # ...
+end
+
+```
+
+The fact is that, you don't need to parse **Authorization** header by yourself, if you want to do **Basic** 
+ or **Bearer** authentication.
+
+```elixir
+
+# Pick up `username` and `password` from Basic Authorization header.
+# If it doesn't exist, `username` and `password` become empty strings.
+
+def authenticate(req) do
+  {username, password} = req.basic
+  # ...
+end
+
+```
+
+```elixir
+# "Authorization: Bearer XXXX"のXXXの部分を取り出して認証に利用する
+# 適切なデータがない場合は空文字列になる。
+
+def authenticate(req) do
+  token = req.bearer_token
+  # ...
+end
+```
 
 ### authentication failure
 
