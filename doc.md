@@ -148,6 +148,39 @@ You can also define callback functions other than `handle_message/3`.
 
 For instance, there are functions named `init`, `terminate`, and `handle_info`.
 
+```elixir
+defmodule MySocketHandler do
+  
+  use Riverside, otp_app: :my_app
+
+  @impl Riverside.Behaviour
+  def init(session, state) do
+    # initialization
+    {:ok, session, state}
+  end
+
+  @impl Riverside.Behaviour
+  def handle_message(msg, session, state) do
+    deliver_me(msg)
+    {:ok, session, state}
+
+  end
+
+  @impl Riverside.Behaviour
+  def handle_info(into, session, state) do
+    # handle message sent to this process
+    {:ok, session}
+  end
+
+  @impl Riverside.Behaviour
+  def terminate(reason, session, state) do
+　　# cleanup
+    :ok
+  end
+
+end
+```
+
 ## Configurations
 
 ### child_spec
