@@ -452,7 +452,7 @@ config :my_app, MySocketHandler,
 |max_connection_age|:infinity|Force to disconnect a connection if the duration(milliseconds) passed. Then  `terminate/3` will be called with **:over_age** as a reason. if **:infinity** is set, do nothing.|
 |codec|Riverside.Codec.JSON|text/binary frame codec.|
 |show_debug_logs|false|If this flag is true. detailed debug logs will be shown.|
-|transmission_limit|duration:2000, capacity:50| if <:capacity> frames are sent on a connection in <:duration> seconds, disconnect it.Then  `terminate/3` will be called with **:too_many_messages** as a reason.|
+|transmission_limit|duration:2000, capacity:50| if <:capacity> frames are sent on a connection in <:duration> milliseconds, disconnect it.Then  `terminate/3` will be called with **:too_many_messages** as a reason.|
 |idle_timeout|60000|Disconnect if no event comes on a connection during this duration|
 |reuse_port|false|TCP **SO_REUSEPORT** flag|
 
