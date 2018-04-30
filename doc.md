@@ -213,8 +213,6 @@ defmodule MySocketHandler do
 
   @impl Riverside.Behaviour
   def handle_message(msg, session, state) do
-
-    # クライアントから送信されたメッセージをここで処理
     deliver_me(msg)
     {:ok, session, state}
 
@@ -268,7 +266,7 @@ The fact is that, you don't need to parse **Authorization** header by yourself, 
 
 ```elixir
 
-# Pick up `username` and `password` from Basic Authorization header.
+# Pick up `username` and `password` from `Basic` Authorization header.
 # If it doesn't exist, `username` and `password` become empty strings.
 
 def authenticate(req) do
@@ -279,8 +277,8 @@ end
 ```
 
 ```elixir
-# "Authorization: Bearer XXXX"のXXXの部分を取り出して認証に利用する
-# 適切なデータがない場合は空文字列になる。
+# Pick up token value from `Bearer` Authorization header
+# If it doesn't exist, `token` become empty string.
 
 def authenticate(req) do
   token = req.bearer_token
@@ -290,7 +288,76 @@ end
 
 ### authentication failure
 
-### successful authentication
+If authentication failure, you need to return `{:error, Riverside.AuthError.t}`.
+You can build Riverside.AuthError struct with `auth_error_with_code/1`.
+Pass proper HTTP status code.
+
+```elixir
+def authenticate(req) do
+
+  token = req.bearer_token
+
+  case MyAuth.authenticate(token) do
+
+    {:error, :invalid_token} ->
+       error = auth_error_with_code(401)
+       {:error, error}
+
+    # _ -> ...
+
+  end
+
+end
+```
+
+You can use `put_auth_error_header/2` to put response header 
+
+```elixir
+error = auth_erro_with_code(400)
+      |> puth_auth_error_header("WWW-Authenticate", "Basic realm=\"example.org\"")
+```
+
+And two more shortcuts, `put_auth_error_basic_header` and `put_auth_error_bearer_header`.
+
+```elixir
+error = auth_erro_with_code(401)
+      |> puth_auth_error_basic_header("example.org")
+
+# This puts `WWW-Authenticate: Basic realm="example.org"`
+```
+
+```elixir
+error = auth_erro_with_code(401)
+      |>  puth_auth_error_bearer_header("example.org")
+
+# This puts `WWW-Authenticate: Bearer realm="example.org"`
+```
+
+```elixir
+error = auth_erro_with_code(400)
+      |>  puth_auth_error_bearer_header("example.org", "invalid_token")
+
+# This puts `WWW-Authenticate: Bearer realm="example.org", error="invalid_token"`
+```
+### Successful authentication
+
+```elixir
+def authenticate(req) do
+
+  token = req.bearer_token
+
+  case MyAuth.authenticate(token) do
+
+    {:ok, user_id} -> 
+      session_id = create_random_string()
+      state = %{}
+      {:ok, user_id, session_id, state}
+
+    # _ -> ...
+
+  end
+end
+```
 
 ## Message and Delivery
 
