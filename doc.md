@@ -400,12 +400,17 @@ end
 
 ```elixir
 @impl Riverside.Behaviour
-def handle_message(msg, session, state) do
+def handle_message(incoming_message, session, state) do
 
-  dest_user_id = msg["to"]
-  body         = msg["body"]
+  dest_user_id = incoming_message["to"]
+  body         = incoming_message["body"]
 
-  deliver_user(dest_user_id, content)
+  outgoing_message = %{
+    "from" => "#{session.user_id}/#{session.session_id}",
+    "body" => body,
+  }
+
+  deliver_user(dest_user_id, outgoing_message)
 
   {:ok, session, state}
 end
