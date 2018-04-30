@@ -147,6 +147,8 @@ end
 You can also define callback functions other than `handle_message/3`.
 
 For instance, there are functions named `init`, `terminate`, and `handle_info`.
+If you are accustomed to GenServer, you can easily imagine what they are,
+though their interface is little bit different.
 
 ```elixir
 defmodule MySocketHandler do
@@ -180,6 +182,13 @@ defmodule MySocketHandler do
 
 end
 ```
+## Authentication and Session
+
+### authentication failure
+
+### successful authentication
+
+## Message and Delivery
 
 ## Configurations
 
