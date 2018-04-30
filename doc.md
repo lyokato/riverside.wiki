@@ -9,7 +9,7 @@ by adding `riverside` to your list of dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:riverside, "~> 0.2.12"}
+    {:riverside, "~> 0.2.14"}
   ]
 end
 ```
