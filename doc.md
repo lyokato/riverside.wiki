@@ -286,7 +286,7 @@ def authenticate(req) do
 end
 ```
 
-### authentication failure
+### Authentication failure
 
 If authentication failure, you need to return `{:error, Riverside.AuthError.t}`.
 You can build Riverside.AuthError struct with `auth_error_with_code/1`.
