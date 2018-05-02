@@ -520,7 +520,10 @@ def handle_message(msg, session, state) do
     body: body,
   }
 
-　Riverside.LocalDelivery.deliver({:user, dest_user_id}, {:text, Poison.encode!(outgoing)})
+　Riverside.LocalDelivery.deliver(
+    {:user, dest_user_id}, 
+    {:text, Poison.encode!(outgoing)}
+  )
 
   {:ok, session, state}
 end
@@ -580,7 +583,10 @@ def handle_message(msg, session, state) do
     body: body,
   }
 
-　Riverside.LocalDelivery.deliver({:channel, dest_channel_id}, {:text, Poison.encode!(outgoing)})
+　Riverside.LocalDelivery.deliver(
+    {:channel, dest_channel_id}, 
+    {:text, Poison.encode!(outgoing)}
+  )
   {:ok, session, state}
 end
 
@@ -620,10 +626,10 @@ def handle_message(msg, session, state) do
 　deliver_channel(dest_channel_id, outgoing)
 
   # If you want to send message to `user`
-  # deliver_user(dest_user_id, body)
+  # deliver_user(dest_user_id, outgoing)
 
   # If you want to send message to `session`
-  # deliver_session(dest_user_id, dest_user_session_id, body)
+  # deliver_session(dest_user_id, dest_user_session_id, outgoing)
 
   {:ok, session, state}
 end
@@ -676,6 +682,16 @@ def handle_message(msg, session, state) do
   {:ok, session, state}
 end
 ```
+
+### Scalable Service
+
+`LocalDelivery` module and its handy shortcuts are just for **local**.
+This works only for communications in a single server.
+
+If you need to support more scalable service, consider other solutions.
+For example, Redis-PubSub, RabbitMQ, or gnatsd.
+
+
 
 ## Configurations
 
