@@ -530,9 +530,21 @@ OK, let's describe about 3 kinds of destination.
 
 #### **USER DESTINATION**
 
+```elixir
+{:user, user_id}
+```
+
 #### **SESSION DESTINATION**
 
+```elixir
+{:session, user_id, session_id}
+```
+
 #### **CHANNEL DESTINATION**
+
+```elixir
+{:channel, channel_id}
+```
 
 ## Configurations
 
