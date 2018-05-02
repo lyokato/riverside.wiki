@@ -515,7 +515,12 @@ def handle_message(msg, session, state) do
   dest_user_id = msg["to"]
   body = msg["body"]
 
-　Riverside.LocalDelivery.deliver({:user, dest_user_id}, {:text, body})
+  outgoing = %{
+    from: session.user_id,
+    body: body,
+  }
+
+　Riverside.LocalDelivery.deliver({:user, dest_user_id}, {:text, Poison.encode!(outgoing)})
 
   {:ok, session, state}
 end
@@ -534,16 +539,142 @@ OK, let's describe about 3 kinds of destination.
 {:user, user_id}
 ```
 
+Send message to all the connections for this user.
+
+Recent trend is `multi device` support.
+One single user may have a multi connections at the same time.
+
 #### **SESSION DESTINATION**
 
 ```elixir
 {:session, user_id, session_id}
 ```
 
+Send message to a specific connection for this user.
+
+Sometime, this may be a very important feature.
+For instance, **WebRTC-signaling**, **end-to-end encryption**.
+
 #### **CHANNEL DESTINATION**
 
 ```elixir
 {:channel, channel_id}
+```
+
+Send message to all the members who is belonging to this channel.
+
+How to join or leave channels? See the example below.
+
+```elixir
+def init(session, state) do
+   Riverside.LocalDelivery.join_channel("my_channel")
+  {:ok, session, state}
+end
+
+def handle_message(msg, session, state) do
+  dest_channel_id = msg["to"]
+  body = msg["body"]
+
+  outgoing = %{
+    from: session.user_id,
+    body: body,
+  }
+
+　Riverside.LocalDelivery.deliver({:channel, dest_channel_id}, {:text, Poison.encode!(outgoing)})
+  {:ok, session, state}
+end
+
+def terminate(session, state) do
+  Riverside.LocalDelivery.leave_channel("my_channel")
+  :ok
+end
+```
+
+#### Shortcuts for delivery
+
+If you want to deliver messages from within your handler,
+You don't need to use `Riverside.LocalDelivery` directly.
+
+Here are handy functions.
+
+Let's replace LocalDelivery module to handy version.
+
+```elixir
+def init(session, state) do
+   join_channel("my_channel")
+  {:ok, session, state}
+end
+
+def handle_message(msg, session, state) do
+  dest_channel_id = msg["to"]
+  body = msg["body"]
+
+  outgoing = %{
+    from: session.user_id,
+    body: body,
+  }
+  # same as LocalDelivery.deliver
+  # deliver({:channel, dest_channel_id}, {:text, Poison.encode!(outgoing)})
+
+  # handy version, `codec` works on this way, so you don't need to encode by yourself.
+　deliver_channel(dest_channel_id, outgoing)
+
+  # If you want to send message to `user`
+  # deliver_user(dest_user_id, body)
+
+  # If you want to send message to `session`
+  # deliver_session(dest_user_id, dest_user_session_id, body)
+
+  {:ok, session, state}
+end
+
+def terminate(session, state) do
+  leave_channel("my_channel")
+  :ok
+end
+```
+
+#### Echo Back
+
+To deliver message to sender's connection, you can write like following.
+
+```elixir
+deliver_me(msg)
+```
+
+This is same as
+
+```elixir
+deliver_session(session.user_id, session.session_id, msg)
+```
+
+#### Close
+
+Following like can deliver `close` message to specific connection.
+
+```elixir
+Riverside.LocalDelivery.close(user_id, session_id)
+```
+
+or just `close` function.
+
+```elixir
+close()
+```
+
+Example
+
+```elixir
+def handle_message(msg, session, state) do
+
+  if is_bad_message(msg) do
+    close()
+  else
+    # ...
+  end
+
+  {:ok, session, state}
+end
 ```
 
 ## Configurations
