@@ -527,6 +527,7 @@ It's too simple.
 config :my_app, MySocketHandler,
   port: 3000,
   path: "/my_ws",
+  codec: Riverside.Codec.RawBinary,
   max_connections: 10000, 
   max_connection_age: :infinity,
   show_debug_logs: false,
