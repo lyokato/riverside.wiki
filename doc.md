@@ -691,7 +691,47 @@ This works only for communications in a single server.
 If you need to support more scalable service, consider other solutions.
 For example, Redis-PubSub, RabbitMQ, or gnatsd.
 
+Here is a example with https://github.com/lyokato/roulette 
+(HashRing-ed gnatsd cluster client)
 
+```elixir
+def init(session, state) do
+  with {:ok, _} <- Roulette.sub("user:#{session.user_id}"),
+       {:ok, _} <- Roulette.sub("session:#{session.user_id}/#{session.session_id}") do
+    {:ok, session, state}
+  else
+    error -> 
+      Logger.wran "failed to setup subscription: #{inspect error}"
+      {:error, :system_error}
+  end
+end
+
+def handle_message(msg, session, state) do
+
+  to   = msg["to"]
+  body = msg["body"]
+
+  outgoing = %{
+    from: session.user_id,
+    body: body,
+  }
+
+  case Roulette.pub("user:#{to}", Poison.encode!(outgoing)) do
+    :ok    -> {:ok, session, state}
+    :error -> {:error, :system_error}
+  end
+
+end
+
+def handle_info(:pubsub_message, topic, msg, pid}, session, state) do
+  deliver_me(:text, msg)
+  {:ok, session, state}
+end
+
+def terminate(session, state) do
+  :ok
+end
+```
 
 ## Configurations
 
