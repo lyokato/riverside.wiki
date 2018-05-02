@@ -391,12 +391,16 @@ end
 
 ### Message Format
 
-```elixir
+If a client sends a simple TEXT frame with JSON format like the following
+
+```javascript
 {
   "to": 1111,
   "body": "Hello"
 }
 ```
+
+You can handle this JSON message as a **Map**.
 
 ```elixir
 @impl Riverside.Behaviour
@@ -406,7 +410,7 @@ def handle_message(incoming_message, session, state) do
   body         = incoming_message["body"]
 
   outgoing_message = %{
-    "from" => "#{session.user_id}/#{session.session_id}",
+    "from" => "#{session.user_id}",
     "body" => body,
   }
 
@@ -414,6 +418,42 @@ def handle_message(incoming_message, session, state) do
 
   {:ok, session, state}
 end
+```
+
+Then the user who is set as destination(user_id == 1111, in this example) 
+receives TEXT frame
+
+```javascript
+{
+  "from": 2222,
+  "body": "Hello"
+}
+```
+
+This is because `Riverside.Codec.JSON` is set for `codec` config as default.
+
+```elixir
+config :my_app, MySocketHandler,
+  codec: Riverside.Codec.JSON
+```
+
+This codec decodes incoming message, and encodes outgoing message.
+
+If you want to accept TEXT frames but don't want encode/decode them.
+Should set `Riverside.Codec.RawText`
+
+```elixir
+config :my_app, MySocketHandler,
+  codec: Riverside.Codec.RawText
+```
+
+If you want to accept BINARY frames but don't want encode/decode them.
+Should set `Riverside.Codec.RawBinary`
+
+
+```elixir
+config :my_app, MySocketHandler,
+  codec: Riverside.Codec.RawBinary
 ```
 
 ## Configurations
