@@ -505,6 +505,35 @@ It's too simple.
 
 ### Delivery
 
+There is a module named `Riverside.LocalDelivery`.
+With its `deliver/2` function, you can deliver messages to
+sessions connected to the server.
+
+```elixir
+def handle_message(msg, session, state) do
+
+  dest_user_id = msg["to"]
+  body = msg["body"]
+
+　Riverside.LocalDelivery.deliver({:user, dest_user_id}, {:text, body})
+
+  {:ok, session, state}
+end
+```
+
+First argument is a tuple which represents a **destination**, 
+and second is a tuple which represents a **frame**.
+
+**frame** should be `{:text, body}` or `{:binary, body}`. choose proper one.
+
+OK, let's describe about 3 kinds of destination.
+
+#### **USER DESTINATION**
+
+#### **SESSION DESTINATION**
+
+#### **CHANNEL DESTINATION**
+
 ## Configurations
 
 ### child_spec
